@@ -1,9 +1,66 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net8.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
+        <TargetFramework>net6.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>
+        <Version>1.0.0</Version>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <Nullable>disable</Nullable>
+        <WarningsAsErrors />
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <Authors>NotZer0Two</Authors>
+        <Title>MegaAPI</Title>
+        <Description>API to interface with Mik</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\README.md">
+            <Pack>True</Pack>
+            <PackagePath>\</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" />
+        <PackageReference Include="Lib.Harmony" Version="2.2.2" />
+        <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556" IncludeAssets="All" PrivateAssets="All" />
+    </ItemGroup>
+
+    <!-- Melon Loader !-->
+    <ItemGroup>
+        <Reference Include="Harmony" HintPath="C:\Program Files (x86)\Steam\steamapps\common\Mik Demo\MelonLoader\net6\0Harmony.dll" />
+        <Reference Include="MelonLoader" HintPath="C:\Program Files (x86)\Steam\steamapps\common\Mik Demo\MelonLoader\net6\MelonLoader.dll" />
+    </ItemGroup>
+
+    <!-- Unity !-->
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp" HintPath="C:\Program Files (x86)\Steam\steamapps\common\Mik Demo\MelonLoader\Il2CppAssemblies\Assembly-CSharp.dll" Publicize="true" />
+        <Reference Include="UnityEngine" HintPath="C:\Program Files (x86)\Steam\steamapps\common\Mik Demo\MelonLoader\Il2CppAssemblies\UnityEngine.dll" />
+        <Reference Include="UnityEngine.CoreModule" HintPath="C:\Program Files (x86)\Steam\steamapps\common\Mik Demo\MelonLoader\Il2CppAssemblies\UnityEngine.CoreModule.dll" />
+        <Reference Include="UnityEngine.PhysicsModule" HintPath="C:\Program Files (x86)\Steam\steamapps\common\Mik Demo\MelonLoader\Il2CppAssemblies\UnityEngine.PhysicsModule.dll" />
+        <Reference Include="Unity.TextMeshPro" HintPath="C:\Program Files (x86)\Steam\steamapps\common\Mik Demo\MelonLoader\Il2CppAssemblies\Unity.TextMeshPro.dll" />
+        <Reference Include="Unity.InputSystem" HintPath="C:\Program Files (x86)\Steam\steamapps\common\Mik Demo\MelonLoader\Il2CppAssemblies\Unity.InputSystem.dll" />
+    </ItemGroup>
+
+    <!-- Il2CPP !-->
+    <ItemGroup>
+        <Reference Include="Il2Cppmscorlib" HintPath="C:\Program Files (x86)\Steam\steamapps\common\Mik Demo\MelonLoader\net6\Il2Cppmscorlib.dll" />
+        <Reference Include="Il2CppInterop.Common" HintPath="C:\Program Files (x86)\Steam\steamapps\common\Mik Demo\MelonLoader\net6\Il2CppInterop.Common.dll" />
+        <Reference Include="Il2CppInterop.Runtime" HintPath="C:\Program Files (x86)\Steam\steamapps\common\Mik Demo\MelonLoader\net6\Il2CppInterop.Runtime.dll" />
+        <Reference Include="Il2Cppmscorlib" HintPath="C:\Program Files (x86)\Steam\steamapps\common\Mik Demo\MelonLoader\Il2CppAssemblies\Il2Cppmscorlib.dll" />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <EnableNETAnalyzers>true</EnableNETAnalyzers>
+        <AnalysisMode>recommended</AnalysisMode>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+        <CodeAnalysisRuleSet>../stylecop.ruleset</CodeAnalysisRuleSet>
+        <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
     </PropertyGroup>
 
 </Project>

@@ -1,6 +1,7 @@
-﻿namespace System.Runtime.CompilerServices.Events;
+﻿namespace MegaAPI.API.Events;
 
-public class MikEventsHandler
-{
-    
-}
+/// <summary>
+/// Miks's event handler.
+/// Called when an event is triggered.
+/// </summary>
+public delegate void MikEventsHandler();

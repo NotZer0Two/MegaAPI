@@ -7,16 +7,18 @@ using System.Linq;
 using HarmonyLib;
 using Il2Cpp;
 using MegaAPI.API.Commands;
+using MegaAPI.API.Events.Arguments.Console;
+using MegaAPI.API.Events.Handlers;
 using MelonLoader;
 
 /// <summary>
 /// Loads the custom commands.
 /// </summary>
 [HarmonyPatch(typeof(gameDebug), nameof(gameDebug.HandleConsoleCommand))]
-public class CustomCommandsChecker
+public class HandleConsoleCustomCommand
 {
     [HarmonyPrefix]
-    private static bool Prefix(gameDebug __instance, string commandLine)
+    private static bool Prefix(gameDebug __instance, ref string commandLine)
     {
         string[] parts = commandLine.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         if (parts.Length == 0)
@@ -24,6 +26,17 @@ public class CustomCommandsChecker
 
         string commandName = parts[0].ToLowerInvariant();
         string[] args = parts.Length > 1 ? parts[1..] : [];
+
+        ConsoleExecutingCommandEventArgs ev = new(commandName, args);
+        ConsoleEventsHandler.OnExecutingCommand(ev);
+
+        commandName = ev.Command;
+        args = ev.Arguments;
+
+        if (!ev.IsAllowed)
+            return false;
+
+        commandLine = commandName + string.Join(" ", args);
 
         ICommand matchingCommand = MegaAPIPlugin.CustomCommands.FirstOrDefault(cmd =>
             cmd.Name?.ToLowerInvariant() == commandName || cmd.Aliases.Contains(commandName));

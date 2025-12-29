@@ -1,7 +1,12 @@
 ﻿namespace MegaAPI.API.Events;
 
+using System;
+
 /// <summary>
-/// LabAPI's event handler.
-/// Called when an event is triggered.
+/// Miks's event handler with a <see cref="EventArgs"/> parameter.
+/// Called when an event is with the specified <see cref="EventArgs"/> triggered .
 /// </summary>
-public delegate void MikEventsHandler();
+/// <param name="ev">The event arg instance.</param>
+/// <typeparam name="TEventArgs">The type of the <see cref="EventArgs"/> of the event.</typeparam>
+public delegate void MikEventsHandler<in TEventArgs>(TEventArgs ev)
+    where TEventArgs : EventArgs;
