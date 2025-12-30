@@ -17,7 +17,5 @@ public class PlayerInitializer
         Player.PlayerExtraMovement = __instance.extraMovement;
         Player.PlayerMenu = __instance.playerMenu.GetComponent<PlayerMenu>();
         Player.GameObject = __instance.gameObject;
-
-        Player.SetGravity(-50);
     }
 }
