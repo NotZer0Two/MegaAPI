@@ -24,7 +24,7 @@ public static partial class ConsoleEventsHandler
     public static event MikEventsHandler<ConsoleExecutingCommandEventArgs> ExecutingCommand;
 
     /// <summary>
-    /// Called before sending a cassie message.
+    /// Called before sending a message.
     /// </summary>
     /// <param name="ev">The <see cref="ConsoleAddingLineEventArgs" /> instance.</param>
     public static void OnAddingLine(ConsoleAddingLineEventArgs ev) => AddingLine?.Invoke(ev);
